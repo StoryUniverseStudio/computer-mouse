@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "computer-mouse",
+  "title": "Computer mouse",
+  "description": "One adjustable computer mouse for Blender, with two buttons and a wheel.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/computer-mouse",
+  "tags": [
+    "2000s",
+    "computer",
+    "electronics",
+    "modern",
+    "mouse",
+    "office"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
