@@ -1,23 +1,49 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "computer-mouse",
   "title": "Computer mouse",
   "description": "One adjustable computer mouse for Blender, with two buttons and a wheel.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/computer-mouse",
-  "tags": [
-    "2000s",
-    "computer",
-    "electronics",
-    "modern",
-    "mouse",
-    "office"
-  ],
+  "tags": ["2000s", "computer", "electronics", "modern", "mouse", "office"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "mouse", "name": "Mouse", "offer": {"kind": "node_group", "name": "Computer mouse"}, "settings": {"Seed": 1}},
+    {
+      "id": "mouse-small",
+      "name": "Mouse small",
+      "offer": {"kind": "node_group", "name": "Computer mouse"},
+      "settings": {"Seed": 2, "Length": 0.095, "Width": 0.052, "Height": 0.032}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Computer mouse",
+        "kind": "node_group",
+        "file": "Computer mouse.blend",
+        "settings": [
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.118, "min": 0.08, "max": 0.14},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.062, "min": 0.045, "max": 0.08},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.038, "min": 0.026, "max": 0.05},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Top", "Base", "Wheel"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Computer mouse", "kind": "object", "file": "Computer mouse.blend"}
+    ]
   }
 }
